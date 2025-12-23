@@ -47,38 +47,15 @@ print_option() {
 while true; do
     print_header
 
-    print_option "1" "🚀 GitHub VPS Maker"
-    print_option "2" "🔧 IDX Tool Setup"
-    print_option "3" "⚡ IDX VPS Maker"
-    print_option "4" "❌ Exit"
+    print_option "1" "🔧 IDX Tool Setup"
+    print_option "2" "⚡ IDX VPS Maker"
+    print_option "3" "❌ Exit"
 
     print_divider
     read -rp "Select option [1-4]: " op
 
     case "$op" in
         1)
-            echo -e "${G}Launching GitHub VPS...${N}"
-            RAM=15000
-            CPU=4
-            DISK_SIZE=100G
-            CONTAINER_NAME=optimo-vps
-            IMAGE_NAME=hopingboyz/debain12
-            VMDATA_DIR="$PWD/vmdata"
-
-            mkdir -p "$VMDATA_DIR"
-
-            docker run -it --rm \
-              --name "$CONTAINER_NAME" \
-              --device /dev/kvm \
-              -v "$VMDATA_DIR":/vmdata \
-              -e RAM="$RAM" \
-              -e CPU="$CPU" \
-              -e DISK_SIZE="$DISK_SIZE" \
-              "$IMAGE_NAME"
-
-            read -rp "Press Enter to continue..."
-            ;;
-        2)
             echo -e "${G}Setting up IDX Tool...${N}"
             mkdir -p ~/vps123/.idx
             cat <<EOF > ~/vps123/.idx/dev.nix
@@ -90,12 +67,12 @@ EOF
             echo -e "${Y}IDX setup completed.${N}"
             read -rp "Press Enter to continue..."
             ;;
-        3)
+        2)
             echo -e "${C}Running IDX VPS Maker...${N}"
             bash <(curl -fsSL https://rough-hall-1486.jishnumondal32.workers.dev)
             read -rp "Press Enter to continue..."
             ;;
-        4)
+        3)
             echo -e "${Y}Goodbye from OptimoPlaysOP 👋${N}"
             exit 0
             ;;
